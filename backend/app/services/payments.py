@@ -5,7 +5,23 @@ from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
-from app.models import Booking, BookingStatus, Payment, PaymentStatus, User
+from app.models import Booking, BookingStatus, DepositStatus, DepositTransaction, DepositTransactionKind, Payment, PaymentStatus, User
+
+
+def activate_deposit_hold(db: Session, booking: Booking) -> None:
+    deposit = booking.security_deposit
+    if not deposit or deposit.status == DepositStatus.hold_active:
+        return
+    deposit.status = DepositStatus.hold_active
+    deposit.held_at = datetime.utcnow()
+    db.add(
+        DepositTransaction(
+            deposit_id=deposit.id,
+            kind=DepositTransactionKind.hold,
+            amount_cents=deposit.amount_cents,
+            memo="Deposit hold activated after trip payment",
+        )
+    )
 
 
 def create_payment_for_booking(db: Session, booking: Booking, renter: User) -> Payment:
@@ -42,6 +58,7 @@ def create_payment_for_booking(db: Session, booking: Booking, renter: User) -> P
         payment.status = PaymentStatus.paid
         payment.paid_at = datetime.utcnow()
         booking.status = BookingStatus.confirmed
+        activate_deposit_hold(db, booking)
 
     db.add(payment)
     db.commit()
@@ -56,6 +73,7 @@ def mark_payment_succeeded(db: Session, provider_payment_id: str) -> Payment | N
     payment.status = PaymentStatus.paid
     payment.paid_at = datetime.utcnow()
     payment.booking.status = BookingStatus.confirmed
+    activate_deposit_hold(db, payment.booking)
     db.commit()
     db.refresh(payment)
     return payment

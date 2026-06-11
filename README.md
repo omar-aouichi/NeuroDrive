@@ -78,7 +78,7 @@ Demo credentials after seeding:
 
 ## Large Marketplace Data
 
-The seed command now creates a populated marketplace: 10 verified owners, 8 renters, 48 cars, 12 Moroccan city markets, vehicle profiles, reviews, completed bookings, coupons, KYC records, wallets, and support tickets.
+The seed command now creates a populated Moroccan marketplace: 10 verified owners, 8 renters, 48 cars, 12 city markets, MAD pricing, airport/train pickup metadata, insurance products, cancellation policies, vehicle profiles, reviews, completed bookings, coupons, KYC records, wallets, notifications, maintenance reminders, document-expiration records, damage-claim examples, AI damage comparison, OCR document verification, key handover, fines/tolls, accident reports, safety checklists, fraud rules, admin notes, announcements, import jobs, backups, and support tickets.
 
 Run this after rebuilding or whenever you want to populate a fresh database:
 
@@ -152,9 +152,15 @@ npm run dev
 
 The platform now includes additive enterprise domains for:
 
-- Super admin dashboards, audit logs, fraud signals, coupons, commissions, KYC, and vehicle approvals.
-- Owner vehicle operations, dynamic pricing rules, analytics, documents, and support workflows.
-- Renter wallet, rewards, KYC, AI recommendations, support tickets, and disputes.
+- Real trip operations: owner-ready confirmation, renter pickup start, before/after photo inspections, fuel and mileage capture, digital signatures, return fee math, admin review, and contract access.
+- Damage claims and security deposits: proof upload, renter response, admin decisions, deposit authorization/hold/release/partial charge/full charge history.
+- Insurance, contracts, cancellation policies, Moroccan MAD localization, CIN/license document kinds, airport/train pickup markets, and English/French/Arabic metadata.
+- Owner business tools: advanced revenue/occupancy/rating dashboards, maintenance reminders/costs, document expiration alerts, owner verification levels, and fleet company accounts.
+- Renter retention tools: favorites, saved searches, recently viewed cars, vehicle comparison, wallet, rewards, KYC, AI recommendations, support tickets, and disputes.
+- Admin controls: moderation queues, financial control, audit logs, fraud/security events, coupons, commissions, KYC, expired-document suspension, and vehicle approvals.
+- Growth operations: admin impersonation, blacklist matching, no-shows, late-return automation, mileage/fuel/cleaning policies, extras, extra drivers, business rentals, long-term rentals, demand calendars, pricing advice, conflict scans, booking timelines, owner/renter trust levels, search alerts, public owner profiles, ranked cars, reason codes, report exports, webhooks, mobile devices, and `/api/v1` aliases.
+- Deep rental realism: QR handover, contract version history, VIN/license-plate identity checks, cancellation penalties/protection, trip extensions, emergency cases, lost items, replacement vehicles, similar-car fallback, advanced review categories, anti-fake-review moderation, price transparency snapshots, calendar sync, owner setup checklists, listing quality scores, eligibility rules, dynamic deposits, payout delays, platform health, feature flags, terms/privacy tracking, admin simulations, and SEO landing pages.
+- Safety and AI operations: before/after vehicle damage photo comparison, document OCR verification, key handover/lost-key workflows, cleanliness scoring, smoking/pet policy reports, traffic fines, toll fees, accident reports, vehicle immobilization states, no-code fraud rules, private admin notes, user reports, safety checklists, booking risk labels, owner/renter education, admin announcements, commission experiments, fleet imports, and database backups.
 - Optional worker/search/object-storage/observability services through `docker compose --profile platform up -d --build`.
 
 ## Payment Modes

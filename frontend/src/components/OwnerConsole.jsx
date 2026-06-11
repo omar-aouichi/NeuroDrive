@@ -37,7 +37,7 @@ export function OwnerConsole({ certification, cars, onCertification, onCreateCar
       location_country: car.location_country,
       pickup_address: car.pickup_address,
       daily_rate_cents: Math.round(Number(car.daily_rate) * 100),
-      currency: 'USD',
+      currency: 'MAD',
       seats: Number(car.seats),
       transmission: car.transmission,
       electric: car.electric,

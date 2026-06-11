@@ -10,7 +10,7 @@ const owners = [
 ];
 
 const cities = [
-  ['Casablanca', 'Casa Voyageurs Mobility Hub'], ['Rabat', 'Agdal Station Smart Lot'], ['Marrakesh', 'Menara Airport Premium Gate'],
+  ['Casablanca', 'Casa Voyageurs Mobility Hub'], ['Rabat', 'Agdal Station Smart Lot'], ['Marrakech', 'Menara Airport Premium Gate'],
   ['Tangier', 'Tanger Ville Marina Pickup'], ['Fes', 'Fes Medina Rail Forecourt'], ['Agadir', 'Agadir Marina Mobility Desk'],
   ['Oujda', 'Oujda Angads Airport Lot'], ['Meknes', 'Meknes Central Station'], ['Tetouan', 'Tetouan Smart Parking North'],
   ['Essaouira', 'Essaouira Coastal Pickup'], ['Dakhla', 'Dakhla Lagoon Travel Hub'], ['Kenitra', 'Kenitra High-Speed Rail Lot'],
@@ -71,7 +71,7 @@ export const demoCars = Array.from({ length: 48 }, (_, index) => {
     location_country: 'Morocco',
     pickup_address: `${hub} - Bay ${(index % 9) + 1}`,
     daily_rate_cents: rate + (index % 5) * 350,
-    currency: 'USD',
+    currency: 'MAD',
     seats,
     transmission,
     electric,

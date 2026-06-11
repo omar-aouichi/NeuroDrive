@@ -51,10 +51,11 @@ def metrics() -> Response:
     return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
 
 
-app.include_router(auth.router, prefix="/api")
-app.include_router(certifications.router, prefix="/api")
-app.include_router(cars.router, prefix="/api")
-app.include_router(bookings.router, prefix="/api")
-app.include_router(payments.router, prefix="/api")
-app.include_router(reviews.router, prefix="/api")
-app.include_router(enterprise.router, prefix="/api")
+for api_prefix in ("/api", "/api/v1"):
+    app.include_router(auth.router, prefix=api_prefix)
+    app.include_router(certifications.router, prefix=api_prefix)
+    app.include_router(cars.router, prefix=api_prefix)
+    app.include_router(bookings.router, prefix=api_prefix)
+    app.include_router(payments.router, prefix=api_prefix)
+    app.include_router(reviews.router, prefix=api_prefix)
+    app.include_router(enterprise.router, prefix=api_prefix)

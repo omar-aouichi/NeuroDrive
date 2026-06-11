@@ -1,13 +1,21 @@
 from datetime import date
 
-from sqlalchemy import and_, func, select
+from sqlalchemy import and_, literal, select
 from sqlalchemy.orm import Session
 
 from app.models import Booking, BookingStatus, Car, CertificationStatus, LegalCertification, User
 from app.schemas import CarRead
 
 
-ACTIVE_BOOKING_STATUSES = (BookingStatus.pending, BookingStatus.confirmed)
+ACTIVE_BOOKING_STATUSES = (
+    BookingStatus.pending,
+    BookingStatus.confirmed,
+    BookingStatus.owner_ready,
+    BookingStatus.pickup_started,
+    BookingStatus.active,
+    BookingStatus.return_started,
+    BookingStatus.pending_admin_review,
+)
 
 
 def owner_is_verified(owner: User) -> bool:
@@ -65,8 +73,8 @@ def search_available_cars(
             | (Car.pickup_address.ilike(search))
             | (Car.make.ilike(search))
             | (Car.model.ilike(search))
-            | (func.concat(Car.make, " ", Car.model).ilike(search))
-            | (func.concat(Car.model, " ", Car.make).ilike(search))
+            | ((Car.make + literal(" ") + Car.model).ilike(search))
+            | ((Car.model + literal(" ") + Car.make).ilike(search))
             | (Car.category.ilike(search))
             | (User.full_name.ilike(search))
         )

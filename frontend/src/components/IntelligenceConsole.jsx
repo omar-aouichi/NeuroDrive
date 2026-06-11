@@ -34,7 +34,7 @@ export function IntelligenceConsole({ recommendations, wallet, tickets, ownerAna
       <div className="tool-panel">
         <div className="panel-heading"><WalletCards size={20} /><h2>Wallet</h2></div>
         <div className="wallet-balance">
-          <strong>{formatMoney(wallet?.balance_cents || 0, wallet?.currency || 'USD')}</strong>
+          <strong>{formatMoney(wallet?.balance_cents || 0, wallet?.currency || 'MAD')}</strong>
           <span>{wallet?.reward_points || 0} points</span>
         </div>
       </div>
@@ -54,7 +54,7 @@ export function IntelligenceConsole({ recommendations, wallet, tickets, ownerAna
           <div className="ops-grid compact-ops">
             <div className="ops-metric"><span>Vehicles</span><strong>{ownerAnalytics?.vehicles || 0}</strong></div>
             <div className="ops-metric"><span>Bookings</span><strong>{ownerAnalytics?.bookings || 0}</strong></div>
-            <div className="ops-metric"><span>Revenue</span><strong>{formatMoney(ownerAnalytics?.gross_revenue_cents || 0, 'USD')}</strong></div>
+            <div className="ops-metric"><span>Revenue</span><strong>{formatMoney(ownerAnalytics?.gross_revenue_cents || 0, 'MAD')}</strong></div>
             <div className="ops-metric"><span>Occupancy</span><strong>{ownerAnalytics?.occupancy_rate || 0}%</strong></div>
           </div>
         </div>

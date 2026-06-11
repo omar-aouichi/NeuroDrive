@@ -1,4 +1,4 @@
-import { Bot, CalendarCheck, CarFront, Command, LogOut, Search, ShieldCheck, UserRound } from 'lucide-react';
+import { Bot, CalendarCheck, CarFront, Command, LogOut, Search, ShieldCheck, UserRound, Wrench } from 'lucide-react';
 import { NeonLogo } from './NeonLogo.jsx';
 
 function roleHome(role) {
@@ -14,6 +14,7 @@ export function NavBar({ activeView, setActiveView, user, onAuth, onLogout }) {
         ...(user.role === 'owner' ? [{ id: 'owner', label: 'Fleet', icon: CarFront }] : []),
         ...(['admin', 'super_admin'].includes(user.role) ? [{ id: 'admin', label: 'Admin', icon: Command }] : []),
         { id: 'intelligence', label: 'AI', icon: Bot },
+        { id: 'operations', label: 'Ops', icon: Wrench },
         { id: 'bookings', label: user.role === 'renter' ? 'Trips' : 'Bookings', icon: CalendarCheck },
         { id: 'profile', label: 'Profile', icon: UserRound },
       ]

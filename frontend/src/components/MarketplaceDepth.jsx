@@ -35,7 +35,7 @@ export function MarketplaceDepth({ cars, cities, owners, onCitySelect }) {
             <MapPinned size={20} />
             <strong>{city.name}</strong>
             <span>{city.vehicles} vehicles</span>
-            <small>{formatMoney(city.avgRate, 'USD')} avg/day</small>
+            <small>{formatMoney(city.avgRate, 'MAD')} avg/day</small>
           </button>
         ))}
       </div>

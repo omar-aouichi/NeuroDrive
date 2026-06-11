@@ -1,3 +1,5 @@
+from datetime import datetime
+
 import stripe
 from fastapi import APIRouter, Depends, Header, HTTPException, Request, status
 from sqlalchemy.orm import Session
@@ -5,7 +7,7 @@ from sqlalchemy.orm import Session
 from app.core.config import get_settings
 from app.core.database import get_db
 from app.deps import require_role
-from app.models import Booking, Payment, User, UserRole
+from app.models import BlacklistEntry, BlacklistSubjectType, Booking, Payment, User, UserRole
 from app.schemas import PaymentCreate, PaymentRead
 from app.services.payments import create_payment_for_booking, mark_payment_succeeded
 
@@ -22,6 +24,19 @@ def create_checkout(
     booking = db.get(Booking, payload.booking_id)
     if not booking:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Booking not found")
+    if payload.payment_card_fingerprint:
+        normalized = "".join(payload.payment_card_fingerprint.strip().lower().split())
+        entry = (
+            db.query(BlacklistEntry)
+            .filter(
+                BlacklistEntry.subject_type == BlacklistSubjectType.payment_card,
+                BlacklistEntry.normalized_value == normalized,
+                BlacklistEntry.active.is_(True),
+            )
+            .first()
+        )
+        if entry and (not entry.expires_at or entry.expires_at > datetime.utcnow()):
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Payment card is blocked on this platform")
     return create_payment_for_booking(db, booking, current_user)
 
 

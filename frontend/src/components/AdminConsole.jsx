@@ -28,7 +28,7 @@ const metricLabels = {
 
 function renderMetric(key, value) {
   const Icon = metricIcons[key] || Activity;
-  const display = key.includes('revenue') ? formatMoney(value, 'USD') : value;
+  const display = key.includes('revenue') ? formatMoney(value, 'MAD') : value;
   return (
     <div className="ops-metric" key={key}>
       <Icon size={19} />

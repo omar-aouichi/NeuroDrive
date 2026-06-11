@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.deps import require_role
-from app.models import Booking, BookingStatus, Review, User, UserRole
+from app.models import Booking, BookingStatus, ModerationQueueItem, Review, User, UserRole
 from app.schemas import ReviewCreate, ReviewRead
 
 
@@ -36,14 +36,38 @@ def create_review(
     if booking.review:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Booking already has a review")
 
+    similar_reviews = (
+        db.query(Review)
+        .filter(Review.reviewer_id == current_user.id, Review.comment == payload.comment)
+        .count()
+    )
+    suspicious_score = min(100, similar_reviews * 35 + (25 if payload.rating in {1, 5} else 0))
+    moderation_status = "under_review" if suspicious_score >= 60 else "visible"
     review = Review(
         booking_id=booking.id,
         car_id=booking.car_id,
         reviewer_id=current_user.id,
         rating=payload.rating,
         comment=payload.comment,
+        vehicle_ratings_json=payload.vehicle_ratings_json,
+        owner_ratings_json=payload.owner_ratings_json,
+        renter_ratings_json=payload.renter_ratings_json,
+        moderation_status=moderation_status,
+        suspicious_score=suspicious_score,
     )
     db.add(review)
+    db.flush()
+    if moderation_status == "under_review":
+        db.add(
+            ModerationQueueItem(
+                queue_type="reported_reviews",
+                entity_type="review",
+                entity_id=str(review.id),
+                priority="normal",
+                summary="Review flagged by anti-fake-review checks",
+                metadata_json={"suspicious_score": suspicious_score, "booking_id": booking.id},
+            )
+        )
     db.commit()
     db.refresh(review)
     return serialize_review(review)
